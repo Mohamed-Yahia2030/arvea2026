@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="description" content="فريق الابطال - ارفيا ناتشر - قائد الفريق محمد يحيى ابو شلش">
+<title>فريق الابطال × ارفيا | محمد يحيى ابو شلش</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{
+  --neon: #00f5ff;
+  --neon2: #7b2ff7;
+  --neon3: #ff2d78;
+  --gold: #ffd700;
+  --gold2: #ffb300;
+  --green: #00e676;
+  --wa: #25D366;
+  --dark: #050510;
+  --dark2: #0a0a1a;
+  --dark3: #111128;
+  --card: rgba(255,255,255,0.04);
+  --border: rgba(0,245,255,0.2);
+  --border2: rgba(255,215,0,0.25);
+  --white: #ffffff;
+  --muted: #8888aa;
+  --tr: all 0.35s cubic-bezier(.4,0,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Cairo',sans-serif;
+  background:var(--dark);
+  color:var(--white);
+  direction:rtl;
+  overflow-x:hidden;
+  line-height:1.75;
+}
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:#000}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--neon),var(--neon2));border-radius:2px}
+
+/* ══════════════════════════════
+   CANVAS BG
+══════════════════════════════ */
+#bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* ══════════════════════════════
+   URGENCY BAR
+══════════════════════════════ */
+.urgency-bar{
+  position:fixed;top:0;left:0;right:0;z-index:2000;
+  background:linear-gradient(90deg,#ff2d78,#7b2ff7,#00f5ff,#7b2ff7,#ff2d78);
+  background-size:300% 100%;
+  animation:barShift 4s linear infinite;
+  padding:8px 16px;
+  text-align:center;
+  font-size:.78rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  flex-wrap:wrap;
+}
+@keyframes barShift{0%{background-position:0%}100%{background-position:300%}}
+.urgency-bar .pulse-dot{
+  width:8px;height:8px;background:#fff;border-radius:50%;
+  animation:pulseDot 1s ease infinite;
+}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.6)}}
+.urgency-bar span{color:#fff}
+#seats-count{
+  background:rgba(0,0,0,.4);border-radius:20px;padding:2px 12px;
+  font-size:.85rem;font-weight:900;color:#fff;
+  animation:countPulse 2s ease infinite;
+}
+@keyframes countPulse{0%,100%{color:#fff}50%{color:#ffd700}}
+
+/* ══════════════════════════════
+   NAV
+══════════════════════════════ */
+nav{
+  position:fixed;top:38px;left:0;right:0;z-index:1500;
+  background:rgba(5,5,16,.9);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:12px 20px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:var(--tr);
+}
+.nav-logo{
+  display:flex;align-items:center;gap:10px;
+  text-decoration:none;
+  font-size:.95rem;font-weight:900;color:var(--neon);
+  text-shadow:0 0 15px var(--neon);
+  flex-shrink:0;
+}
+.nav-logo .logo-ring{
+  width:36px;height:36px;
+  border:2px solid var(--neon);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.9rem;font-weight:900;color:var(--neon);
+  box-shadow:0 0 15px var(--neon),inset 0 0 10px rgba(0,245,255,.1);
+  animation:ringRotate 6s linear infinite;
+}
+@keyframes ringRotate{0%{box-shadow:0 0 15px var(--neon),inset 0 0 10px rgba(0,245,255,.1)}50%{box-shadow:0 0 30px var(--neon),inset 0 0 20px rgba(0,245,255,.2)}100%{box-shadow:0 0 15px var(--neon),inset 0 0 10px rgba(0,245,255,.1)}}
+
+.nav-menu{
+  display:flex;align-items:center;gap:4px;list-style:none;
+}
+.nav-menu li{position:relative}
+.nav-menu a{
+  color:#ccc;text-decoration:none;font-size:.78rem;font-weight:600;
+  padding:7px 12px;border-radius:8px;
+  display:flex;align-items:center;gap:5px;
+  transition:var(--tr);
+  border:1px solid transparent;
+}
+.nav-menu a:hover,.nav-menu a.active{
+  color:var(--neon);background:rgba(0,245,255,.07);
+  border-color:var(--border);
+  text-shadow:0 0 10px var(--neon);
+}
+.nav-menu .has-drop>a::after{content:'▾';font-size:.65rem;margin-right:2px}
+
+/* DROPDOWN */
+.dropdown{
+  position:absolute;top:calc(100% + 8px);right:0;
+  background:rgba(5,5,16,.98);
+  border:1px solid var(--border);
+  border-radius:12px;padding:8px;
+  min-width:190px;
+  opacity:0;visibility:hidden;
+  transform:translateY(10px);
+  transition:var(--tr);
+  backdrop-filter:blur(20px);
+  box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 30px rgba(0,245,255,.1);
+  z-index:999;
+}
+.has-drop:hover .dropdown{opacity:1;visibility:visible;transform:none}
+.dropdown a{
+  display:block;padding:10px 14px;border-radius:8px;
+  color:#ccc;font-size:.8rem;
+  transition:var(--tr);border:none;
+}
+.dropdown a:hover{color:var(--neon);background:rgba(0,245,255,.08)}
+.dropdown a i{width:18px;color:var(--neon)}
+
+.nav-cta{
+  background:linear-gradient(135deg,var(--neon2),var(--neon));
+  color:#fff !important;font-weight:700 !important;
+  border-radius:10px !important;
+  padding:9px 18px !important;
+  box-shadow:0 0 20px rgba(123,47,247,.5);
+  border:none !important;
+  animation:ctaGlow 2s ease infinite;
+}
+@keyframes ctaGlow{0%,100%{box-shadow:0 0 20px rgba(123,47,247,.5)}50%{box-shadow:0 0 35px rgba(123,47,247,.8),0 0 60px rgba(0,245,255,.3)}}
+
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:5px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--neon);border-radius:2px;transition:var(--tr)}
+
+/* MOBILE NAV */
+.mobile-nav{
+  display:none;position:fixed;
+  top:0;bottom:0;right:0;width:280px;
+  background:rgba(5,5,16,.98);
+  border-left:1px solid var(--border);
+  z-index:3000;
+  padding:80px 20px 30px;
+  overflow-y:auto;
+  transform:translateX(100%);
+  transition:transform .4s cubic-bezier(.4,0,.2,1);
+  backdrop-filter:blur(30px);
+}
+.mobile-nav.open{transform:none}
+.mobile-nav a{
+  display:flex;align-items:center;gap:12px;
+  padding:14px 16px;border-radius:10px;
+  color:#ccc;text-decoration:none;
+  font-size:.9rem;font-weight:600;
+  border:1px solid transparent;
+  margin-bottom:4px;
+  transition:var(--tr);
+}
+.mobile-nav a:hover{color:var(--neon);background:rgba(0,245,255,.07);border-color:var(--border)}
+.mobile-nav a i{width:20px;color:var(--neon);font-size:.85rem}
+.close-nav{
+  position:absolute;top:20px;right:20px;
+  background:rgba(255,45,120,.15);border:1px solid rgba(255,45,120,.3);
+  color:var(--neon3);border-radius:8px;padding:8px 14px;
+  cursor:pointer;font-size:1rem;font-family:inherit;
+}
+.overlay{
+  display:none;position:fixed;inset:0;z-index:2500;
+  background:rgba(0,0,0,.7);backdrop-filter:blur(4px);
+}
+.overlay.show{display:block}
+
+/* ══════════════════════════════
+   SECTIONS BASE
+══════════════════════════════ */
+section{padding:90px 20px;position:relative;z-index:2}
+.container{max-width:1060px;margin:0 auto}
+.sec-label{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:var(--neon);background:rgba(0,245,255,.08);
+  border:1px solid rgba(0,245,255,.3);
+  padding:5px 16px;border-radius:50px;
+  margin-bottom:14px;
+  text-shadow:0 0 10px var(--neon);
+}
+.sec-title{text-align:center;margin-bottom:55px}
+.sec-title h2{
+  font-size:clamp(1.7rem,4vw,2.8rem);font-weight:900;
+  color:var(--white);margin-bottom:12px;
+}
+.sec-title h2 .neon{color:var(--neon);text-shadow:0 0 20px var(--neon)}
+.sec-title h2 .gold{color:var(--gold);text-shadow:0 0 20px var(--gold)}
+.sec-title p{font-size:.92rem;color:var(--muted);max-width:580px;margin:0 auto}
+.divider{
+  width:50px;height:3px;margin:12px auto 0;border-radius:2px;
+  background:linear-gradient(90deg,var(--neon),var(--neon2));
+  box-shadow:0 0 15px var(--neon);
+}
+.gold-line{
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--neon),var(--neon2),transparent);
+  opacity:.3;position:relative;z-index:2;
+}
+
+/* ══════════════════════════════
+   BUTTONS
+══════════════════════════════ */
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:13px 28px;border-radius:12px;
+  font-family:inherit;font-weight:700;font-size:.9rem;
+  text-decoration:none;cursor:pointer;border:none;
+  transition:var(--tr);position:relative;overflow:hidden;
+}
+.btn::before{
+  content:'';position:absolute;inset:0;
+  background:rgba(255,255,255,.12);
+  transform:translateX(110%);transition:transform .4s ease;
+  border-radius:12px;
+}
+.btn:hover::before{transform:translateX(-110%)}
+.btn-neon{
+  background:linear-gradient(135deg,var(--neon2),var(--neon));
+  color:#fff;
+  box-shadow:0 4px 25px rgba(0,245,255,.35),0 0 50px rgba(123,47,247,.2);
+}
+.btn-neon:hover{
+  transform:translateY(-3px) scale(1.02);
+  box-shadow:0 8px 40px rgba(0,245,255,.6),0 0 80px rgba(123,47,247,.4);
+}
+.btn-gold{
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#000;font-weight:800;
+  box-shadow:0 4px 25px rgba(255,215,0,.4);
+}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 8px 40px rgba(255,215,0,.6)}
+.btn-wa{
+  background:linear-gradient(135deg,#25D366,#128C7E);
+  color:#fff;box-shadow:0 4px 25px rgba(37,211,102,.35);
+}
+.btn-wa:hover{transform:translateY(-3px);box-shadow:0 8px 40px rgba(37,211,102,.6)}
+.btn-outline{
+  background:transparent;color:var(--neon);
+  border:2px solid var(--neon);
+  box-shadow:0 0 15px rgba(0,245,255,.2);
+}
+.btn-outline:hover{background:rgba(0,245,255,.08);transform:translateY(-3px);box-shadow:0 0 30px rgba(0,245,255,.4)}
+.btn-lg{padding:16px 38px;font-size:1rem;border-radius:14px}
+
+/* ══════════════════════════════
+   HERO
+══════════════════════════════ */
+#hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:130px 20px 80px;
+  position:relative;overflow:hidden;
+}
+.hero-glow{
+  position:absolute;top:20%;left:50%;transform:translateX(-50%);
+  width:700px;height:700px;
+  background:radial-gradient(ellipse,rgba(0,245,255,.08) 0%,rgba(123,47,247,.05) 40%,transparent 70%);
+  pointer-events:none;
+  animation:heroGlow 6s ease-in-out infinite;
+}
+@keyframes heroGlow{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.15)}}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(0,245,255,.06);border:1px solid rgba(0,245,255,.3);
+  border-radius:50px;padding:8px 20px;
+  font-size:.78rem;font-weight:700;color:var(--neon);
+  margin-bottom:28px;
+  box-shadow:0 0 20px rgba(0,245,255,.15);
+  animation:fadeInDown .8s ease both;
+}
+.hero-badge .live-dot{
+  width:8px;height:8px;background:var(--neon3);border-radius:50%;
+  animation:pulseDot 1.2s ease infinite;
+  box-shadow:0 0 8px var(--neon3);
+}
+
+.hero-title{
+  font-size:clamp(2.2rem,6vw,5rem);font-weight:900;line-height:1.12;
+  margin-bottom:20px;
+  animation:fadeInUp .9s .2s ease both;
+}
+.hero-title .neon{
+  color:var(--neon);text-shadow:0 0 30px var(--neon),0 0 60px rgba(0,245,255,.3);
+}
+.hero-title .gold{color:var(--gold);text-shadow:0 0 30px var(--gold)}
+
+.hero-sub{
+  font-size:clamp(.95rem,2.2vw,1.2rem);color:var(--muted);
+  max-width:640px;margin:0 auto 36px;
+  animation:fadeInUp .9s .35s ease both;
+}
+
+.hero-btns{
+  display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+  animation:fadeInUp .9s .5s ease both;margin-bottom:48px;
+}
+
+/* COUNTDOWN URGENCY */
+.countdown-box{
+  display:inline-flex;flex-direction:column;align-items:center;
+  background:rgba(255,45,120,.07);border:1px solid rgba(255,45,120,.3);
+  border-radius:16px;padding:20px 32px;
+  animation:fadeInUp .9s .65s ease both;
+  position:relative;overflow:hidden;
+}
+.countdown-box::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,45,120,.05),rgba(123,47,247,.05));
+}
+.countdown-title{font-size:.75rem;font-weight:700;color:var(--neon3);letter-spacing:2px;margin-bottom:14px;text-transform:uppercase}
+.countdown-timer{display:flex;gap:16px;align-items:center;position:relative;z-index:1}
+.time-block{text-align:center}
+.time-block .num{
+  font-size:2.2rem;font-weight:900;color:var(--white);
+  display:block;line-height:1;
+  text-shadow:0 0 20px var(--neon3);
+  font-variant-numeric:tabular-nums;
+}
+.time-block .lbl{font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.time-sep{font-size:1.8rem;color:var(--neon3);font-weight:900;margin-bottom:14px;animation:sepBlink 1s ease infinite}
+@keyframes sepBlink{0%,100%{opacity:1}50%{opacity:.2}}
+
+.seats-warning{
+  margin-top:14px;font-size:.78rem;color:var(--neon3);font-weight:700;
+  position:relative;z-index:1;
+}
+.seats-bar{
+  width:260px;height:8px;background:rgba(255,255,255,.1);
+  border-radius:4px;margin:8px auto 0;overflow:hidden;
+}
+.seats-fill{
+  height:100%;border-radius:4px;
+  background:linear-gradient(90deg,var(--green),var(--neon3));
+  animation:fillAnim 2s ease both;
+}
+@keyframes fillAnim{from{width:0}to{width:73%}}
+
+/* ══════════════════════════════
+   LEADER
+══════════════════════════════ */
+#leader{background:linear-gradient(180deg,var(--dark) 0%,var(--dark2) 100%)}
+
+.leader-wrap{
+  display:grid;grid-template-columns:240px 1fr;gap:44px;
+  align-items:center;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:44px;
+  position:relative;overflow:hidden;
+  box-shadow:0 20px 80px rgba(0,0,0,.5),0 0 40px rgba(0,245,255,.07);
+}
+.leader-wrap::before{
+  content:'';position:absolute;top:0;right:0;
+  width:200px;height:200px;
+  background:radial-gradient(ellipse,rgba(0,245,255,.08),transparent 70%);
+  pointer-events:none;
+}
+.leader-wrap::after{
+  content:'';position:absolute;bottom:0;left:0;
+  width:200px;height:200px;
+  background:radial-gradient(ellipse,rgba(123,47,247,.08),transparent 70%);
+  pointer-events:none;
+}
+
+/* AVATAR */
+.leader-avatar-wrap{text-align:center;position:relative;z-index:1}
+.leader-avatar{
+  width:190px;height:190px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--dark3),var(--dark2));
+  border:2px solid transparent;
+  background-clip:padding-box;
+  position:relative;
+  margin:0 auto 16px;
+  cursor:pointer;
+  transition:var(--tr);
+  overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.leader-avatar-outer{
+  width:198px;height:198px;border-radius:50%;
+  background:linear-gradient(135deg,var(--neon),var(--neon2),var(--neon3));
+  padding:2px;margin:0 auto 16px;
+  animation:avatarSpin 8s linear infinite;
+  position:relative;
+}
+@keyframes avatarSpin{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(360deg)}}
+.leader-avatar:hover{transform:scale(1.04)}
+.leader-avatar svg{width:90px;height:90px;opacity:.9}
+.leader-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:none}
+.upload-overlay{
+  position:absolute;inset:0;background:rgba(0,245,255,.15);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  opacity:0;transition:var(--tr);border-radius:50%;
+}
+.leader-avatar:hover .upload-overlay{opacity:1}
+.upload-overlay i{font-size:1.4rem;color:var(--neon)}
+.upload-overlay span{font-size:.65rem;color:var(--neon);margin-top:4px}
+input[type=file]{display:none}
+
+.leader-tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.tag{
+  font-size:.65rem;font-weight:700;padding:4px 10px;border-radius:50px;
+  background:rgba(0,245,255,.06);border:1px solid rgba(0,245,255,.2);
+  color:var(--neon);
+}
+
+.leader-info{position:relative;z-index:1}
+.leader-info h3{font-size:1.8rem;font-weight:900;color:var(--white);margin-bottom:4px}
+.leader-info .role{
+  color:var(--neon);font-weight:700;font-size:.9rem;
+  text-shadow:0 0 15px rgba(0,245,255,.5);margin-bottom:20px;
+}
+
+.leader-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.stat{
+  background:rgba(0,245,255,.04);border:1px solid var(--border);
+  border-radius:12px;padding:14px 10px;text-align:center;transition:var(--tr);
+}
+.stat:hover{background:rgba(0,245,255,.08);transform:translateY(-3px);box-shadow:0 8px 25px rgba(0,245,255,.15)}
+.stat .n{font-size:1.5rem;font-weight:900;color:var(--neon);display:block;text-shadow:0 0 15px var(--neon)}
+.stat .l{font-size:.65rem;color:var(--muted)}
+
+.leader-bio{font-size:.87rem;color:#bbb;line-height:1.95}
+.leader-bio strong{color:var(--neon)}
+
+.quote-box{
+  background:rgba(255,215,0,.04);border:1px solid rgba(255,215,0,.2);
+  border-right:3px solid var(--gold);
+  border-radius:12px;padding:18px 20px;
+  margin-top:28px;font-size:.88rem;color:#ccc;
+  font-style:italic;line-height:1.9;
+  position:relative;z-index:1;
+}
+.quote-box::before{
+  content:'"';position:absolute;top:-15px;right:15px;
+  font-size:5rem;color:var(--gold);opacity:.15;font-family:Georgia,serif;line-height:1;
+}
+.quote-box .by{color:var(--gold);font-style:normal;font-weight:700;font-size:.78rem;margin-top:10px;display:block}
+
+/* ══════════════════════════════
+   ARVEA
+══════════════════════════════ */
+#arvea{background:var(--dark2)}
+.arvea-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;margin-bottom:60px}
+.arvea-text h3{font-size:1.6rem;font-weight:900;color:var(--white);margin-bottom:14px}
+.arvea-text h3 span{color:var(--neon);text-shadow:0 0 15px var(--neon)}
+.arvea-text p{color:#bbb;line-height:1.9;margin-bottom:12px;font-size:.88rem}
+.info-chip{
+  background:rgba(0,245,255,.05);border:1px solid var(--border);
+  border-right:3px solid var(--neon);
+  border-radius:10px;padding:14px 18px;margin-bottom:12px;
+  font-size:.83rem;color:#ccc;line-height:1.85;
+}
+.info-chip strong{color:var(--neon)}
+
+.arvea-visual{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:20px;padding:36px;text-align:center;
+  position:relative;overflow:hidden;
+  box-shadow:0 0 40px rgba(0,245,255,.07);
+}
+.arvea-visual::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 30%,rgba(0,245,255,.06),transparent 60%);
+}
+.arvea-name{
+  font-size:3.5rem;font-weight:900;
+  background:linear-gradient(135deg,var(--neon),var(--neon2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  text-shadow:none;
+  filter:drop-shadow(0 0 20px rgba(0,245,255,.5));
+  position:relative;z-index:1;
+}
+.arvea-sub{color:var(--muted);font-size:.8rem;margin-top:6px;position:relative;z-index:1}
+.arvea-nums{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px;position:relative;z-index:1}
+.arvea-num{
+  background:rgba(0,245,255,.04);border:1px solid var(--border);
+  border-radius:10px;padding:14px 10px;text-align:center;
+}
+.arvea-num .n{font-size:1.4rem;font-weight:900;color:var(--neon);display:block}
+.arvea-num .l{font-size:.65rem;color:var(--muted)}
+
+/* COUNTRIES */
+.countries-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:12px}
+.country-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:16px 10px;text-align:center;
+  transition:var(--tr);cursor:default;
+}
+.country-card:hover{
+  background:rgba(0,245,255,.07);border-color:rgba(0,245,255,.4);
+  transform:translateY(-5px);
+  box-shadow:0 10px 30px rgba(0,245,255,.15);
+}
+.country-card .flag{font-size:2rem;display:block;margin-bottom:7px}
+.country-card .name{font-size:.72rem;font-weight:700;color:var(--white2,#ddd)}
+
+/* ══════════════════════════════
+   PRODUCTS
+══════════════════════════════ */
+#products{background:var(--dark)}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:36px}
+.tab-btn{
+  padding:9px 20px;border-radius:50px;
+  border:1px solid var(--border);background:transparent;
+  color:var(--muted);font-family:inherit;font-size:.78rem;font-weight:700;
+  cursor:pointer;transition:var(--tr);
+}
+.tab-btn.on,.tab-btn:hover{
+  background:linear-gradient(135deg,var(--neon2),var(--neon));
+  color:#fff;border-color:transparent;
+  box-shadow:0 0 20px rgba(0,245,255,.3);
+}
+.tab-panel{display:none}
+.tab-panel.on{display:block}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:18px}
+.prod-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:26px 22px;transition:var(--tr);
+  position:relative;overflow:hidden;
+}
+.prod-card::before{
+  content:'';position:absolute;top:0;right:0;
+  width:80px;height:80px;
+  background:radial-gradient(ellipse,rgba(0,245,255,.06),transparent);
+}
+.prod-card:hover{
+  border-color:rgba(0,245,255,.4);transform:translateY(-6px);
+  box-shadow:0 20px 50px rgba(0,0,0,.4),0 0 30px rgba(0,245,255,.12);
+}
+.prod-icon{
+  font-size:2rem;margin-bottom:14px;display:block;
+  filter:drop-shadow(0 0 8px rgba(0,245,255,.5));
+}
+.prod-card h4{font-size:.95rem;font-weight:800;color:var(--white);margin-bottom:8px}
+.prod-card p{font-size:.8rem;color:var(--muted);line-height:1.8}
+.prod-tag{
+  display:inline-block;margin-top:12px;
+  font-size:.65rem;font-weight:700;padding:4px 10px;border-radius:50px;
+  background:rgba(0,245,255,.07);color:var(--neon);border:1px solid var(--border);
+}
+
+/* ══════════════════════════════
+   HOW IT WORKS
+══════════════════════════════ */
+#how{background:var(--dark2)}
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.step-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:28px 20px;text-align:center;transition:var(--tr);
+}
+.step-card:hover{
+  border-color:rgba(0,245,255,.4);transform:translateY(-5px);
+  box-shadow:0 15px 40px rgba(0,0,0,.4),0 0 25px rgba(0,245,255,.1);
+}
+.step-num{
+  width:50px;height:50px;
+  background:linear-gradient(135deg,var(--neon2),var(--neon));
+  color:#fff;font-size:1.2rem;font-weight:900;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  margin:0 auto 16px;
+  box-shadow:0 0 20px rgba(0,245,255,.4);
+}
+.step-card h4{font-size:.92rem;font-weight:800;color:var(--white);margin-bottom:8px}
+.step-card p{font-size:.8rem;color:var(--muted);line-height:1.8}
+
+/* ══════════════════════════════
+   REGISTRATION
+══════════════════════════════ */
+#register{background:var(--dark)}
+.reg-list{max-width:760px;margin:0 auto}
+.reg-item{
+  display:flex;gap:18px;align-items:flex-start;
+  padding:22px;border-bottom:1px solid rgba(255,255,255,.04);
+  background:var(--card);border-radius:14px;margin-bottom:14px;
+  border:1px solid var(--border);transition:var(--tr);
+}
+.reg-item:hover{border-color:rgba(0,245,255,.35);box-shadow:0 8px 30px rgba(0,245,255,.08)}
+.reg-num{
+  min-width:40px;height:40px;
+  background:linear-gradient(135deg,var(--neon2),var(--neon));
+  color:#fff;font-weight:900;font-size:1rem;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 15px rgba(0,245,255,.3);
+}
+.reg-body h4{font-size:.92rem;font-weight:800;color:var(--neon);margin-bottom:6px}
+.reg-body p{font-size:.82rem;color:#bbb;line-height:1.85}
+.reg-body a{color:var(--neon);text-decoration:underline}
+.reg-body strong{color:var(--gold)}
+
+/* ══════════════════════════════
+   PROBLEMS / SOLUTIONS
+══════════════════════════════ */
+#problems{background:var(--dark2)}
+.prob-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.prob-col h4{font-size:1rem;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.prob-col h4.red{color:#ff5555}
+.prob-col h4.green{color:var(--green)}
+.prob-list{list-style:none}
+.prob-list li{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:12px;border-radius:8px;margin-bottom:4px;
+  font-size:.83rem;color:#ccc;transition:var(--tr);
+}
+.prob-list li:hover{background:rgba(255,255,255,.03)}
+.prob-list li i{font-size:.8rem;margin-top:3px;min-width:16px}
+.prob-list li.no i{color:#ff5555}
+.prob-list li.yes i{color:var(--green)}
+
+/* ══════════════════════════════
+   MARKETING
+══════════════════════════════ */
+#marketing{background:var(--dark)}
+.mkt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.mkt-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:26px 20px;transition:var(--tr);
+}
+.mkt-card:hover{border-color:rgba(0,245,255,.4);transform:translateY(-4px);box-shadow:0 0 25px rgba(0,245,255,.1)}
+.mkt-card i{font-size:1.7rem;color:var(--neon);margin-bottom:12px;display:block;text-shadow:0 0 15px var(--neon)}
+.mkt-card h4{font-size:.9rem;font-weight:800;color:var(--white);margin-bottom:8px}
+.mkt-card p{font-size:.78rem;color:var(--muted);line-height:1.8}
+
+/* ══════════════════════════════
+   BENEFITS
+══════════════════════════════ */
+#benefits{background:var(--dark2)}
+.ben-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.ben-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:28px 22px;transition:var(--tr);
+}
+.ben-card:hover{border-color:rgba(0,245,255,.4);transform:translateY(-5px);box-shadow:0 0 30px rgba(0,245,255,.1)}
+.ben-icon{font-size:1.9rem;color:var(--neon);margin-bottom:12px;text-shadow:0 0 15px var(--neon)}
+.ben-card h4{font-size:.95rem;font-weight:800;color:var(--white);margin-bottom:8px}
+.ben-card p{font-size:.8rem;color:var(--muted);line-height:1.8}
+
+/* ══════════════════════════════
+   TEAM
+══════════════════════════════ */
+#team{background:var(--dark)}
+.team-hero{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:24px;padding:56px 40px;text-align:center;
+  position:relative;overflow:hidden;
+  box-shadow:0 0 60px rgba(0,245,255,.06);
+}
+.team-hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(0,245,255,.05),transparent);
+}
+.team-hero h3{font-size:2rem;font-weight:900;color:var(--white);margin-bottom:14px;position:relative;z-index:1}
+.team-hero h3 span{color:var(--neon);text-shadow:0 0 20px var(--neon)}
+.team-hero p{color:#bbb;max-width:580px;margin:0 auto 30px;font-size:.92rem;line-height:1.9;position:relative;z-index:1}
+.team-feats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:36px;position:relative;z-index:1}
+.team-feat{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(0,245,255,.05);border:1px solid var(--border);
+  border-radius:10px;padding:10px 18px;
+  font-size:.8rem;font-weight:700;color:var(--white);
+}
+.team-feat i{color:var(--neon)}
+.team-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+
+/* ══════════════════════════════
+   FINAL CTA
+══════════════════════════════ */
+#cta-final{
+  background:linear-gradient(135deg,rgba(0,245,255,.05) 0%,rgba(123,47,247,.05) 100%);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+}
+.cta-inner{max-width:720px;margin:0 auto;text-align:center}
+.cta-inner h2{font-size:clamp(1.7rem,4vw,2.8rem);font-weight:900;margin-bottom:14px}
+.cta-inner h2 span{color:var(--neon);text-shadow:0 0 20px var(--neon)}
+.cta-inner p{color:#bbb;font-size:.92rem;margin-bottom:32px;line-height:1.9}
+.cta-inner .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ══════════════════════════════
+   SOCIAL
+══════════════════════════════ */
+#social{background:var(--dark2);padding:60px 20px}
+.social-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.soc-btn{
+  display:flex;align-items:center;gap:9px;
+  padding:13px 22px;border-radius:12px;
+  text-decoration:none;font-weight:700;font-size:.85rem;
+  transition:var(--tr);border:1px solid var(--border);
+  background:var(--card);color:#ccc;
+}
+.soc-btn:hover{transform:translateY(-4px)}
+.soc-btn.fb:hover{background:#1877F2;border-color:#1877F2;color:#fff;box-shadow:0 8px 25px rgba(24,119,242,.4)}
+.soc-btn.ig:hover{background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366);border-color:transparent;color:#fff}
+.soc-btn.tt:hover{background:#010101;border-color:#69C9D0;color:#69C9D0;box-shadow:0 8px 25px rgba(105,201,208,.3)}
+.soc-btn.yt:hover{background:#FF0000;border-color:#FF0000;color:#fff;box-shadow:0 8px 25px rgba(255,0,0,.4)}
+.soc-btn.wa:hover{background:#25D366;border-color:#25D366;color:#fff;box-shadow:0 8px 25px rgba(37,211,102,.4)}
+
+/* ══════════════════════════════
+   FOOTER
+══════════════════════════════ */
+footer{
+  background:var(--dark);border-top:1px solid var(--border);
+  padding:36px 20px 20px;text-align:center;position:relative;z-index:2;
+}
+.footer-brand{font-size:1.1rem;font-weight:900;color:var(--neon);text-shadow:0 0 15px var(--neon)}
+footer p{color:var(--muted);font-size:.77rem;margin-top:8px}
+footer a{color:var(--neon);text-decoration:none}
+
+/* ══════════════════════════════
+   FLOATING WHATSAPP
+══════════════════════════════ */
+.float-wa{
+  position:fixed;bottom:24px;left:20px;
+  width:56px;height:56px;
+  background:linear-gradient(135deg,#25D366,#128C7E);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;color:#fff;text-decoration:none;
+  z-index:1200;
+  box-shadow:0 4px 20px rgba(37,211,102,.5);
+  animation:waPulse 3s ease infinite;transition:var(--tr);
+}
+.float-wa:hover{transform:scale(1.12);box-shadow:0 8px 40px rgba(37,211,102,.7)}
+@keyframes waPulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.5)}50%{box-shadow:0 4px 40px rgba(37,211,102,.8),0 0 0 12px rgba(37,211,102,.08)}}
+
+/* ══════════════════════════════
+   ANIMATIONS
+══════════════════════════════ */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease}
+.reveal.vis{opacity:1;transform:none}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+
+/* ══════════════════════════════
+   RESPONSIVE
+══════════════════════════════ */
+@media(max-width:900px){
+  .nav-menu{display:none}
+  .hamburger{display:flex}
+  .mobile-nav{display:block}
+  .leader-wrap{grid-template-columns:1fr;gap:28px;padding:28px 22px}
+  .leader-avatar-outer{width:160px;height:160px}
+  .leader-avatar{width:156px;height:156px}
+  .arvea-grid{grid-template-columns:1fr;gap:28px}
+  .prob-grid{grid-template-columns:1fr}
+  .leader-stats{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:560px){
+  section{padding:60px 14px}
+  .hero-btns,.cta-inner .btns,.team-btns{flex-direction:column;align-items:center}
+  .leader-stats{grid-template-columns:repeat(2,1fr)}
+  .urgency-bar{font-size:.7rem;gap:8px;padding:6px 12px}
+}
+</style>
+</head>
+<body>
+
+<!-- ANIMATED CANVAS BG -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/201097379366" class="float-wa" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- URGENCY BAR -->
+<div class="urgency-bar">
+  <span class="pulse-dot"></span>
+  <span>تنبيه: المقاعد المتاحة للتدريب محدودة!</span>
+  <span id="seats-count">7 مقاعد فقط</span>
+  <span>سارع بالتسجيل قبل امتلاء الاماكن</span>
+</div>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeNav()"></div>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="close-nav" onclick="closeNav()"><i class="fas fa-times"></i></button>
+  <a href="#leader" onclick="closeNav()"><i class="fas fa-crown"></i> القائد</a>
+  <a href="#arvea" onclick="closeNav()"><i class="fas fa-leaf"></i> ارفيا</a>
+  <a href="#products" onclick="closeNav()"><i class="fas fa-box"></i> المنتجات</a>
+  <a href="#how" onclick="closeNav()"><i class="fas fa-cogs"></i> كيف تعمل</a>
+  <a href="#register" onclick="closeNav()"><i class="fas fa-user-plus"></i> التسجيل</a>
+  <a href="#problems" onclick="closeNav()"><i class="fas fa-check-circle"></i> لماذا ارفيا</a>
+  <a href="#marketing" onclick="closeNav()"><i class="fas fa-bullhorn"></i> التسويق</a>
+  <a href="#team" onclick="closeNav()"><i class="fas fa-users"></i> فريق الابطال</a>
+  <a href="#social" onclick="closeNav()"><i class="fas fa-share-alt"></i> التواصل</a>
+  <a href="https://arvea-nature.net/signup?code=c1c015ec1a9af10a7a5abbf5e8f3e3f0" target="_blank" style="background:linear-gradient(135deg,#7b2ff7,#00f5ff);color:#fff;margin-top:14px;box-shadow:0 0 20px rgba(0,245,255,.3)">
+    <i class="fas fa-rocket"></i> انضم الان
+  </a>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">
+    <div class="logo-ring">م</div>
+    فريق الابطال
+  </a>
+  <ul class="nav-menu">
+    <li><a href="#leader">القائد</a></li>
+    <li class="has-drop">
+      <a href="#arvea">ارفيا</a>
+      <div class="dropdown">
+        <a href="#arvea"><i class="fas fa-info-circle"></i> عن الشركة</a>
+        <a href="#products"><i class="fas fa-box"></i> المنتجات</a>
+        <a href="#problems"><i class="fas fa-star"></i> لماذا ارفيا</a>
+      </div>
+    </li>
+    <li class="has-drop">
+      <a href="#how">كيف تعمل</a>
+      <div class="dropdown">
+        <a href="#how"><i class="fas fa-cogs"></i> نظام العمل</a>
+        <a href="#register"><i class="fas fa-user-plus"></i> خطوات التسجيل</a>
+        <a href="#marketing"><i class="fas fa-bullhorn"></i> التسويق والبيع</a>
+      </div>
+    </li>
+    <li><a href="#team">فريق الابطال</a></li>
+    <li><a href="#social">تواصل معنا</a></li>
+    <li><a href="https://arvea-nature.net/signup?code=c1c015ec1a9af10a7a5abbf5e8f3e3f0" target="_blank" class="nav-cta">انضم الان 🚀</a></li>
+  </ul>
+  <div class="hamburger" onclick="openNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════ HERO ═══════════════════════════ -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div style="position:relative;z-index:2;max-width:900px;margin:0 auto;width:100%">
+    <div class="hero-badge">
+      <span class="live-dot"></span>
+      فريق الابطال × ارفيا ناتشر — العالمية قادمة
+    </div>
+    <h1 class="hero-title">
+      رحلتك نحو<br>
+      <span class="neon">الحرية المالية</span><br>
+      تبدا <span class="gold">الان</span>
+    </h1>
+    <p class="hero-sub">
+      انضم لفريق الابطال بقيادة الكوتش محمد يحيى ابو شلش وشارك في اقوى نموذج عمل حر في العالم العربي مع شركة ارفيا ناتشر للعناية الطبيعية
+    </p>
+    <div class="hero-btns">
+      <a href="https://arvea-nature.net/signup?code=c1c015ec1a9af10a7a5abbf5e8f3e3f0" target="_blank" class="btn btn-neon btn-lg">
+        <i class="fas fa-rocket"></i> انضم لفريق الابطال الان
+      </a>
+      <a href="https://wa.me/201097379366" target="_blank" class="btn btn-wa btn-lg">
+        <i class="fab fa-whatsapp"></i> تواصل مع القائد
+      </a>
+    </div>
+
+    <!-- COUNTDOWN -->
+    <div class="countdown-box">
+      <div class="countdown-title">⚡ ينتهي العرض المحدود خلال</div>
+      <div class="countdown-timer">
+        <div class="time-block">
+          <span class="num" id="cd-h">23</span>
+          <span class="lbl">ساعة</span>
+        </div>
+        <span class="time-sep">:</span>
+        <div class="time-block">
+          <span class="num" id="cd-m">59</span>
+          <span class="lbl">دقيقة</span>
+        </div>
+        <span class="time-sep">:</span>
+        <div class="time-block">
+          <span class="num" id="cd-s">59</span>
+          <span class="lbl">ثانية</span>
+        </div>
+      </div>
+      <div class="seats-warning">
+        <i class="fas fa-fire" style="color:#ff5500"></i>
+        المقاعد المتبقية: <strong id="seats-remaining">7</strong> من اصل 20 مقعد فقط
+      </div>
+      <div class="seats-bar">
+        <div class="seats-fill" style="width:65%"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- ═══════════════════════════ LEADER ═══════════════════════════ -->
+<section id="leader">
+  <div class="container">
+    <div class="sec-title reveal">
+      <div class="sec-label"><i class="fas fa-crown"></i> قائد الفريق</div>
+      <h2>الكوتش <span class="neon">محمد يحيى ابو شلش</span></h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="leader-wrap reveal">
+      <!-- AVATAR -->
+      <div class="leader-avatar-wrap">
+        <div class="leader-avatar-outer">
+          <div class="leader-avatar" onclick="document.getElementById('photoFile').click()" id="avatarBox">
+            <!-- SVG ICON LEADER -->
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" id="avatarSvg">
+              <circle cx="50" cy="35" r="20" fill="url(#ag)" opacity=".9"/>
+              <ellipse cx="50" cy="80" rx="30" ry="18" fill="url(#ag)" opacity=".7"/>
+              <path d="M30 55 Q50 45 70 55" stroke="#00f5ff" stroke-width="1.5" fill="none" opacity=".5"/>
+              <!-- Crown -->
+              <path d="M35 20 L40 10 L50 16 L60 10 L65 20" stroke="#ffd700" stroke-width="2" fill="none" stroke-linejoin="round"/>
+              <circle cx="35" cy="20" r="2" fill="#ffd700"/>
+              <circle cx="50" cy="16" r="2" fill="#ffd700"/>
+              <circle cx="65" cy="20" r="2" fill="#ffd700"/>
+              <defs>
+                <linearGradient id="ag" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#00f5ff"/>
+                  <stop offset="100%" stop-color="#7b2ff7"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <img id="avatarImg" src="" alt="القائد">
+            <div class="upload-overlay">
+              <i class="fas fa-camera"></i>
+              <span>اضف صورتك</span>
+            </div>
+          </div>
+        </div>
+        <input type="file" id="photoFile" accept="image/*" onchange="uploadPhoto(event)">
+        <div class="leader-tags">
+          <span class="tag">🇪🇬 مصري</span>
+          <span class="tag">خبير تسويق</span>
+          <span class="tag">قائد فريق</span>
+          <span class="tag">كوتش محترف</span>
+        </div>
+      </div>
+
+      <!-- INFO -->
+      <div class="leader-info">
+        <h3>محمد يحيى ابو شلش</h3>
+        <p class="role">🏆 المؤسس والقائد العام لفريق الابطال | خبير التسويق الالكتروني والبيع المباشر</p>
+
+        <div class="leader-stats">
+          <div class="stat">
+            <span class="n">10+</span>
+            <span class="l">سنوات خبرة</span>
+          </div>
+          <div class="stat">
+            <span class="n">12+</span>
+            <span class="l">دولة عربية</span>
+          </div>
+          <div class="stat">
+            <span class="n">100%</span>
+            <span class="l">نجاح مضمون</span>
+          </div>
+        </div>
+
+        <p class="leader-bio">
+          محمد يحيى ابو شلش، مصري الجنسية، خبير متمرس في عالم التسويق الالكتروني والبيع المباشر. يمتلك رؤية واضحة وعقلية قيادية استثنائية جعلته يبني من الصفر <strong>فريق الابطال</strong> — الفريق العربي الذي يسعى للعالمية.
+          <br><br>
+          يحمل محمد يحيى حلما كبيرا: <strong>تكوين فريق عربي ناجح يصل للعالمية</strong>. بخبرته العميقة وفهمه للاسواق العربية في مصر، ليبيا، السعودية، الامارات، العراق، الكويت، تونس، الجزائر وسلطنة عمان وغيرها، يقود فريقه خطوة بخطوة نحو النجاح.
+          <br><br>
+          هو ليس فقط قائدا، بل كوتش ومدرب يعيش لنجاح اعضاء فريقه قبل نجاحه الشخصي.
+        </p>
+      </div>
+    </div>
+
+    <div class="quote-box reveal" style="margin-top:30px;max-width:760px;margin-right:auto;margin-left:auto">
+      انا لا اؤمن بالحظ، اؤمن بالعمل والصواب والفريق القوي. هدفي ليس فقط ان انجح — هدفي ان يصل كل شخص معي الى حريته المالية وكرامته التي يستحقها.
+      <span class="by">— محمد يحيى ابو شلش، قائد فريق الابطال</span>
+    </div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- ═══════════════════════════ ARVEA ═══════════════════════════ -->
+<section id="arvea">
+  <div class="container">
+    <div class="sec-title reveal">
+      <div class="sec-label"><i class="fas fa-leaf"></i> شركة عالمية</div>
+      <h2>ما هي <span class="neon">ارفيا ناتشر</span>؟</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="arvea-grid reveal">
+      <div class="arvea-text">
+        <h3>قصة <span>ارفيا</span></h3>
+        <p>
+          ارفيا ناتشر (Arvea Nature) شركة تونسية رائدة تاسست على مبادئ الطبيعة والجودة العالية. متخصصة في صناعة منتجات العناية بالبشرة والجسم من مكونات طبيعية 100%، تلتزم باعلى معايير السلامة والفاعلية.
+        </p>
+        <p>
+          تعمل الشركة بنظام التسويق الشبكي المعتمد والشفاف، مما يمنح كل عضو فرصة حقيقية لبناء دخل ثابت ومتزايد من خلال بيع المنتجات وبناء فريق ناجح.
+        </p>
+        <div class="info-chip">
+          <strong>المميزات الرئيسية:</strong><br>
+          منتجات طبيعية 100% مختبرة ومعتمدة دوليا<br>
+          شركة مرخصة وموثوقة على مستوى عالمي<br>
+          خطة عمل شفافة ومربحة للجميع<br>
+          دعم تدريبي متكامل لكل الاعضاء<br>
+          متجر الكتروني في اكثر من 15 دولة
+        </div>
+      </div>
+      <div class="arvea-visual">
+        <div class="arvea-name">ARVEA</div>
+        <div class="arvea-sub">Nature · Quality · Excellence</div>
+        <div class="arvea-nums">
+          <div class="arvea-num"><span class="n">15+</span><span class="l">دولة حول العالم</span></div>
+          <div class="arvea-num"><span class="n">100%</span><span class="l">مكونات طبيعية</span></div>
+          <div class="arvea-num"><span class="n">1000+</span><span class="l">منتج في الكتالوج</span></div>
+          <div class="arvea-num"><span class="n">تونس</span><span class="l">المقر الرئيسي</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COUNTRIES -->
+    <div class="sec-title reveal" style="margin-bottom:28px">
+      <div class="sec-label"><i class="fas fa-globe"></i> الانتشار العالمي</div>
+      <h2>دول <span class="neon">ارفيا</span> المتاحة</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="countries-grid reveal">
+      <div class="country-card"><span class="flag">🇪🇬</span><div class="name">مصر</div></div>
+      <div class="country-card"><span class="flag">🇱🇾</span><div class="name">ليبيا</div></div>
+      <div class="country-card"><span class="flag">🇩🇿</span><div class="name">الجزائر</div></div>
+      <div class="country-card"><span class="flag">🇹🇳</span><div class="name">تونس</div></div>
+      <div class="country-card"><span class="flag">🇮🇶</span><div class="name">العراق</div></div>
+      <div class="country-card"><span class="flag">🇸🇦</span><div class="name">السعودية</div></div>
+      <div class="country-card"><span class="flag">🇴🇲</span><div class="name">سلطنة عمان</div></div>
+      <div class="country-card"><span class="flag">🇦🇪</span><div class="name">الامارات</div></div>
+      <div class="country-card"><span class="flag">🇰🇼</span><div class="name">الكويت</div></div>
+      <div class="country-card"><span class="flag">🇿🇦</span><div class="name">جنوب افريقيا</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- ═══════════════════════════ PRODUCTS ═══════════════════════════ -->
+<section id="products">
+  <div class="container">
+    <div class="sec-title reveal">
+      <div class="sec-label"><i class="fas fa-box-open"></i> كتالوج المنتجات</div>
+      <h2>منتجات <span class="neon">ارفيا</span> الطبيعية</h2>
+      <div class="divider"></div>
+      <p>مجموعة متكاملة من منتجات العناية الطبيعية لكل احتياج</p>
+    </div>
+
+    <div class="tabs reveal">
+      <button class="tab-btn on" onclick="showTab('skin',this)">العناية بالبشرة</button>
+      <button class="tab-btn" onclick="showTab('body',this)">العناية بالجسم</button>
+      <button class="tab-btn" onclick="showTab('hair',this)">العناية بالشعر</button>
+      <button class="tab-btn" onclick="showTab('supp',this)">مكملات غذائية</button>
+      <button class="tab-btn" onclick="showTab('slim',this)">تخسيس وتسمين</button>
+      <button class="tab-btn" onclick="showTab('relax',this)">استرخاء ونوم</button>
+    </div>
+
+    <div id="tab-skin" class="tab-panel on">
+      <div class="prod-grid reveal">
+        <div class="prod-card"><span class="prod-icon">✨</span><h4>كريم مكافحة البقع الداكنة</h4><p>يعمل على تفتيح البقع الداكنة واستعادة اشراقة البشرة بمكونات طبيعية فعالة.</p><span class="prod-tag">العناية بالبشرة</span></div>
+        <div class="prod-card"><span class="prod-icon">💧</span><h4>سيروم الترطيب العميق</h4><p>تركيبة متطورة توفر ترطيبا عميقا يدوم طوال اليوم لجميع انواع البشرة.</p><span class="prod-tag">ترطيب</span></div>
+        <div class="prod-card"><span class="prod-icon">☀️</span><h4>واقي الشمس SPF 50+</h4><p>حماية شفافة وعالية الكفاءة من الاشعة فوق البنفسجية مناسبة للاستخدام اليومي.</p><span class="prod-tag">حماية</span></div>
+        <div class="prod-card"><span class="prod-icon">🌿</span><h4>جل الالوفيرا الطبيعي</h4><p>مهدئ وحام للبشرة مستخرج من نبتة الالوفيرا الطبيعية بنقاوة عالية.</p><span class="prod-tag">طبيعي</span></div>
+        <div class="prod-card"><span class="prod-icon">🧴</span><h4>جل التنظيف اللطيف</h4><p>ينظف البشرة بعمق دون تجريدها من رطوبتها الطبيعية، مناسب للبشرة الحساسة.</p><span class="prod-tag">تنظيف</span></div>
+        <div class="prod-card"><span class="prod-icon">💫</span><h4>صابون المعجزة</h4><p>تنظيف عميق وفعال يمنح البشرة نضارة وحيوية مع كل غسلة.</p><span class="prod-tag">تنظيف</span></div>
+      </div>
+    </div>
+
+    <div id="tab-body" class="tab-panel">
+      <div class="prod-grid reveal">
+        <div class="prod-card"><span class="prod-icon">🦶</span><h4>كريم العناية بالقدمين</h4><p>علاج مكثف للقدمين الجافة والمتشققة، يرمم ويغذي الجلد بعمق.</p><span class="prod-tag">الجسم</span></div>
+        <div class="prod-card"><span class="prod-icon">🚿</span><h4>جل الاستحمام المنعش</h4><p>تركيبة مثيرة للحواس بالمانجو والبابايا، تمنح انتعاشا يدوم طوال اليوم.</p><span class="prod-tag">استحمام</span></div>
+        <div class="prod-card"><span class="prod-icon">🌹</span><h4>زيت الارغان الاصيل</h4><p>ذهب المغرب الاصيل، يغذي ويصون البشرة والشعر من الجفاف.</p><span class="prod-tag">طبيعي</span></div>
+        <div class="prod-card"><span class="prod-icon">✋</span><h4>كريم اليدين المرمم</h4><p>يرمم ويحافظ على نعومة اليدين حتى في الظروف القاسية.</p><span class="prod-tag">ترميم</span></div>
+      </div>
+    </div>
+
+    <div id="tab-hair" class="tab-panel">
+      <div class="prod-grid reveal">
+        <div class="prod-card"><span class="prod-icon">💎</span><h4>شامبو التغذية العميقة</h4><p>يغذي فروة الراس والشعر من الجذر حتى الاطراف بمكونات طبيعية فاخرة.</p><span class="prod-tag">الشعر</span></div>
+        <div class="prod-card"><span class="prod-icon">🌺</span><h4>قناع تغذية الشعر</h4><p>قناع مكثف يستعيد حيوية واشراق الشعر التالف والجاف.</p><span class="prod-tag">ترميم</span></div>
+        <div class="prod-card"><span class="prod-icon">✨</span><h4>زيت الشعر اللامع</h4><p>يمنح الشعر لمعانا طبيعيا ويحميه من التقصف والتلف.</p><span class="prod-tag">تلميع</span></div>
+      </div>
+    </div>
+
+    <div id="tab-supp" class="tab-panel">
+      <div class="prod-grid reveal">
+        <div class="prod-card"><span class="prod-icon">💊</span><h4>مكملات الفيتامينات والمعادن</h4><p>تركيبة شاملة من الفيتامينات والمعادن الضرورية لدعم صحة الجسم يوميا.</p><span class="prod-tag">مكملات</span></div>
+        <div class="prod-card"><span class="prod-icon">🌱</span><h4>مكملات الكولاجين الطبيعي</h4><p>يدعم مرونة الجلد والمفاصل ويقاوم علامات الشيخوخة بمكونات طبيعية.</p><span class="prod-tag">مكملات</span></div>
+        <div class="prod-card"><span class="prod-icon">⚡</span><h4>مكملات الطاقة والنشاط</h4><p>تركيبة طبيعية تمنحك طاقة متواصلة على مدار اليوم دون اثار جانبية.</p><span class="prod-tag">طاقة</span></div>
+        <div class="prod-card"><span class="prod-icon">🛡️</span><h4>دعم المناعة الطبيعي</h4><p>مزيج من مضادات الاكسدة والمواد الطبيعية لتعزيز جهاز المناعة.</p><span class="prod-tag">صحة</span></div>
+        <div class="prod-card"><span class="prod-icon">🔬</span><h4>مكملات الاوميغا 3</h4><p>زيوت طبيعية نقية لصحة القلب والدماغ والمفاصل.</p><span class="prod-tag">قلب وصحة</span></div>
+        <div class="prod-card"><span class="prod-icon">🌿</span><h4>مكملات الديتوكس والتنقية</h4><p>تنظيف طبيعي للجسم وطرد السموم لشعور بالخفة والنشاط الكامل.</p><span class="prod-tag">تنقية</span></div>
+      </div>
+    </div>
+
+    <div id="tab-slim" class="tab-panel">
+      <div class="prod-grid reveal">
+        <div class="prod-card"><span class="prod-icon">🔥</span><h4>حارق الدهون الطبيعي</h4><p>تركيبة علمية من المكونات الطبيعية تعزز حرق الدهون وتسرع عملية الايض.</p><span class="prod-tag">تخسيس</span></div>
+        <div class="prod-card"><span class="prod-icon">⚖️</span><h4>منتج التحكم في الوزن</h4><p>يساعد على الوصول للوزن المثالي والحفاظ عليه بطريقة صحية ومستدامة.</p><span class="prod-tag">تحكم بالوزن</span></div>
+        <div class="prod-card"><span class="prod-icon">💪</span><h4>بروتين الكتلة العضلية</h4><p>بروتين طبيعي عالي الجودة لبناء الكتلة العضلية وتقوية الجسم.</p><span class="prod-tag">تسمين صحي</span></div>
+        <div class="prod-card"><span class="prod-icon">🥤</span><h4>مشروب الطاقة والتحمل</h4><p>مزيج طبيعي يدعم التمرين الرياضي ويساعد على بناء جسم قوي ومتناسق.</p><span class="prod-tag">رياضة</span></div>
+        <div class="prod-card"><span class="prod-icon">🍃</span><h4>شاي التخسيس الاخضر</h4><p>مزيج اعشاب طبيعية تدعم عملية التخسيس وتحسن الهضم بشكل ملحوظ.</p><span class="prod-tag">اعشاب</span></div>
+      </div>
+    </div>
+
+    <div id="tab-relax" class="tab-panel">
+      <div class="prod-grid reveal">
+        <div class="prod-card"><span class="prod-icon">🌙</span><h4>كبسولات النوم الهادئ</h4><p>تركيبة طبيعية من الميلاتونين والاعشاب تساعد على نوم عميق ومريح بدون ادمان.</p><span class="prod-tag">نوم</span></div>
+        <div class="prod-card"><span class="prod-icon">🧘</span><h4>مكملات الاسترخاء والهدوء</h4><p>مزيج طبيعي يخفف التوتر والقلق ويمنح شعورا بالهدوء والسكينة الداخلية.</p><span class="prod-tag">استرخاء</span></div>
+        <div class="prod-card"><span class="prod-icon">🌸</span><h4>زيت المساج المهدئ</h4><p>زيت عطري طبيعي لمساج مريح يريح العضلات ويهدئ الاعصاب بعد يوم شاق.</p><span class="prod-tag">مساج</span></div>
+        <div class="prod-card"><span class="prod-icon">🫧</span><h4>اعشاب الاسترخاء الطبيعية</h4><p>شاي اعشاب طبيعي يحضر قبل النوم لاسترخاء عميق وتحسين جودة النوم.</p><span class="prod-tag">اعشاب</span></div>
+        <div class="prod-card"><span class="prod-icon">💆</span><h4>مكملات صحة الاعصاب</h4><p>فيتامينات ومعادن طبيعية تدعم صحة الجهاز العصبي وتقلل التعب الذهني.</p><span class="prod-tag">الاعصاب</span></div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:36px" class="reveal">
+      <a href="https://arvea-nature.com/en?ref=28901949" target="_blank" class="btn btn-outline btn-lg">
+        <i class="fas fa-store"></i> تصفح المتجر الكامل
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- ═══════════════════════════ PROBLEMS ═══════════════════════════ -->
+<section id="problems">
+  <div class="container">
+    <div class="sec-title reveal">
+      <div class="sec-label"><i class="fas fa-star"></i> لماذا ارفيا</div>
+      <h2>ماذا <span class="neon">تحل</span> ارفيا؟</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="prob-grid reveal">
+      <div class="prob-col">
+        <h4 class="red"><i class="fas fa-times-circle"></i> مشاكل تعاني منها</h4>
+        <ul class="prob-list">
+          <li class="no"><i class="fas fa-times"></i><span>البشرة الجافة والمتشققة</span></li>
+          <li class="no"><i class="fas fa-times"></i><span>البقع الداكنة وعدم انتظام لون البشرة</span></li>
+          <li class="no"><i class="fas fa-times"></i><span>الشعر الجاف والمتقصف</span></li>
+          <li class="no"><i class="fas fa-times"></i><span>الحساسية والتهيج الجلدي</span></li>
+          <li class="no"><i class="fas fa-times"></i><span>زيادة الوزن والكرش</span></li>
+          <li class="no"><i class="fas fa-times"></i><span>صعوبة النوم والارق المزمن</span></li>
+          <li class="no"><i class="fas fa-times"></i><span>التعب والارهاق المستمر</span></li>
+          <li class="no"><i class="fas fa-times"></i><span>الحاجة لمصدر دخل اضافي</span></li>
+        </ul>
+      </div>
+      <div class="prob-col">
+        <h4 class="green"><i class="fas fa-check-circle"></i> حلول ارفيا</h4>
+        <ul class="prob-list">
+          <li class="yes"><i class="fas fa-check"></i><span>كريمات ترطيب عميق بمكونات طبيعية 100%</span></li>
+          <li class="yes"><i class="fas fa-check"></i><span>تركيبات علاجية تفتيح امنة وفعالة</span></li>
+          <li class="yes"><i class="fas fa-check"></i><span>خط متكامل للعناية بالشعر وتغذيته</span></li>
+          <li class="yes"><i class="fas fa-check"></i><span>منتجات مختبرة ومعتمدة للبشرة الحساسة</span></li>
+          <li class="yes"><i class="fas fa-check"></i><span>منتجات تخسيس طبيعية وامنة وفعالة</span></li>
+          <li class="yes"><i class="fas fa-check"></i><span>مكملات الاسترخاء والنوم الهادئ</span></li>
+          <li class="yes"><i class="fas fa-check"></i><span>مكملات طاقة طبيعية لنشاط دائم</span></li>
+          <li class="yes"><i class="fas fa-check"></i><span>نظام عمل مرن يتيح دخلا متزايدا</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- ═══════════════════════════ HOW IT WORKS ═══════════════════════════ -->
+<section id="how">
+  <div class="container">
+    <div class="sec-title reveal">
+      <div class="sec-label"><i class="fas fa-cogs"></i> نظام العمل</div>
+      <h2>كيف <span class="neon">تعمل؟</span></h2>
+      <div class="divider"></div>
+      <p>نموذج عمل بسيط ومجرب يمكن لاي شخص البدء به بغض النظر عن خبرته</p>
+    </div>
+
+    <div class="steps-grid reveal">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h4>التسجيل والانضمام</h4>
+        <p>سجل عبر الرابط الخاص بفريق الابطال واصبح عضوا رسميا في ارفيا بخطوات بسيطة.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h4>استلام الكود الدولي</h4>
+        <p>بعد التسجيل ستصلك رسالة بكودك الخاص. بمجرد فتحه من حسابك على موقع الشركة سيتعرف تلقائيا على دولتك ويفتح متجرك الخاص.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h4>طلب منتجاتك الاولى</h4>
+        <p>اطلب منتجاتك الاولى عبر متجرك الشخصي الذي يفتح من دولتك تلقائيا لتفعيل حسابك وبدء استحقاق العمولات.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <h4>استخدم وجرب</h4>
+        <p>استخدم المنتجات بنفسك، احصل على تجربتك الحقيقية واجعلها سلاحك التسويقي الاقوى.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">5</div>
+        <h4>شارك وبع</h4>
+        <p>شارك تجربتك عبر وسائل التواصل الاجتماعي وابدا في بيع المنتجات لمن حولك وجني العمولات.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">6</div>
+        <h4>ابن فريقك ونم</h4>
+        <p>ادع الاخرين للانضمام تحت فريقك وابدا في بناء دخل متكرر ومتزايد من عمولات شبكتك.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- ═══════════════════════════ REGISTRATION ═══════════════════════════ -->
+<section id="register">
+  <div class="container">
+    <div class="sec-title reveal">
+      <div class="sec-label"><i class="fas fa-user-plus"></i> خطوات التسجيل</div>
+      <h2>كيف <span class="neon">تنضم</span> لارفيا؟</h2>
+      <div class="divider"></div>
+      <p>خطوات واضحة وبسيطة للبدء في رحلتك</p>
+    </div>
+
+    <div class="reg-list reveal">
+      <div class="reg-item">
+        <div class="reg-num">1</div>
+        <div class="reg-body">
+          <h4>اضغط على رابط التسجيل</h4>
+          <p>اضغط على زر انضم الان او الرابط التالي: <a href="https://arvea-nature.net/signup?code=c1c015ec1a9af10a7a5abbf5e8f3e3f0" target="_blank">رابط التسجيل الرسمي</a>. سيفتح معك موقع ارفيا مباشرة.</p>
+        </div>
+      </div>
+
+      <div class="reg-item">
+        <div class="reg-num">2</div>
+        <div class="reg-body">
+          <h4>اكمل بياناتك الشخصية</h4>
+          <p>ادخل بياناتك: الاسم الكامل، البريد الالكتروني، رقم الهاتف. تاكد ان كود الراعي مدخل تلقائيا: <strong>c1c015ec1a9af10a7a5abbf5e8f3e3f0</strong> وهو ما يضمن انضمامك لفريق الابطال مباشرة.</p>
+        </div>
+      </div>
+
+      <div class="reg-item">
+        <div class="reg-num">3</div>
+        <div class="reg-body">
+          <h4>انشئ كلمة المرور واحفظها</h4>
+          <p>انشئ كلمة مرور قوية واحفظها جيدا. ستحتاجها لتسجيل الدخول لحسابك لاحقا على موقع الشركة.</p>
+        </div>
+      </div>
+
+      <div class="reg-item">
+        <div class="reg-num">4</div>
+        <div class="reg-body">
+          <h4>استلام الكود الدولي الخاص بك</h4>
+          <p>بعد اتمام التسجيل ستصلك رسالة بكودك الدولي. هذا الكود لما تفتحه من حسابك على موقع الشركة هيفتح معك متجرك الشخصي من دولتك مباشرة <strong>تلقائيا</strong> بدون اي اعدادات اضافية.</p>
+        </div>
+      </div>
+
+      <div class="reg-item">
+        <div class="reg-num">5</div>
+        <div class="reg-body">
+          <h4>اطلب منتجاتك الاولى من متجرك</h4>
+          <p>بعد استلام الكود ودخولك لمتجرك الشخصي، اختر المنتجات التي تريدها واضفها للسلة. اختر طريقة الدفع المناسبة في دولتك وسيصلك الطلب للمنزل مباشرة. هذا الطلب الاول هو تفعيل حسابك وبداية عمولاتك.</p>
+        </div>
+      </div>
+
+      <div class="reg-item">
+        <div class="reg-num">6</div>
+        <div class="reg-body">
+          <h4>تواصل مع القائد فورا</h4>
+          <p>بعد اتمام التسجيل، تواصل فورا مع القائد محمد يحيى على واتساب: <a href="https://wa.me/201097379366" target="_blank">00201097379366</a> ليبدا رحلة تدريبك ويدعمك للنجاح خطوة بخطوة.</p>
+        </div>
+      </div>
+
+      <div class="reg-item">
+        <div class="reg-num">7</div>
+        <div class="reg-body">
+          <h4>متجرك الالكتروني الشخصي</h4>
+          <p>كل شريك يحصل على متجره الالكتروني الخاص به من ارفيا. هذا المتجر غرضه ان تحقق مبيعات من خلاله في دولتك وفي كل الدول المتاحة مما ينزل لك ارباح مباشرة. شارك رابط متجرك مع الزبائن في مصر، ليبيا، السعودية، الامارات، العراق، الكويت، الجزائر وكل دول ارفيا.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:36px" class="reveal">
+      <a href="https://arvea-nature.net/signup?code=c1c015ec1a9af10a7a5abbf5e8f3e3f0" target="_blank" class="btn btn-neon btn-lg">
+        <i class="fas fa-user-plus"></i> سجل الان مجانا
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- ═══════════════════════════ MARKETING ═══════════════════════════ -->
+<section id="marketing">
+  <div class="container">
+    <div class="sec-title reveal">
+      <div class="sec-label"><i class="fas fa-bullhorn"></i> طرق النجاح</div>
+      <h2>استراتيجيات <span class="neon">التسويق والبيع</span></h2>
+      <div class="divider"></div>
+      <p>اساليب مجربة ومضمونة يعلمها لك القائد محمد يحيى شخصيا</p>
+    </div>
+
+    <div class="mkt-grid reveal">
+      <div class="mkt-card"><i class="fab fa-facebook"></i><h4>التسويق عبر فيسبوك</h4><p>بناء صفحة احترافية، نشر محتوى جاذب، استخدام المجموعات والاعلانات المدفوعة للوصول لجمهور واسع.</p></div>
+      <div class="mkt-card"><i class="fab fa-instagram"></i><h4>الانستجرام والريلز</h4><p>صور ومقاطع قصيرة تعرض نتائج المنتجات، قصص يومية تبني علاقة ثقة مع المتابعين.</p></div>
+      <div class="mkt-card"><i class="fab fa-tiktok"></i><h4>تيك توك العربي</h4><p>محتوى قصير وابداعي يصل ملايين الاشخاص، مثالي لعرض نتائج المنتجات وقصص النجاح.</p></div>
+      <div class="mkt-card"><i class="fab fa-whatsapp"></i><h4>التسويق عبر واتساب</h4><p>مجموعات واتساب، حالات تسويقية، والتواصل المباشر مع العملاء المهتمين بشكل شخصي ومؤثر.</p></div>
+      <div class="mkt-card"><i class="fas fa-users"></i><h4>التسويق الشخصي</h4><p>مشاركة تجربتك الحقيقية مع الاصدقاء والعائلة والمعارف، اكثر اساليب التسويق فاعلية.</p></div>
+      <div class="mkt-card"><i class="fas fa-globe-africa"></i><h4>العمل في اكثر من دولة</h4><p>سوق المنتجات في مصر، ليبيا، السعودية، الامارات، العراق، الكويت، الجزائر وسلطنة عمان وجنوب افريقيا.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- ═══════════════════════════ BENEFITS ═══════════════════════════ -->
+<section id="benefits">
+  <div class="container">
+    <div class="sec-title reveal">
+      <div class="sec-label"><i class="fas fa-trophy"></i> مزايا الانضمام</div>
+      <h2>لماذا <span class="neon">فريق الابطال</span>؟</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="ben-grid reveal">
+      <div class="ben-card"><div class="ben-icon"><i class="fas fa-graduation-cap"></i></div><h4>تدريب احترافي مجاني</h4><p>القائد محمد يحيى يدربك على التسويق والبيع وبناء الفريق من الصفر حتى الاحتراف.</p></div>
+      <div class="ben-card"><div class="ben-icon"><i class="fas fa-money-bill-wave"></i></div><h4>دخل متعدد المصادر</h4><p>اكسب من البيع المباشر وعمولات فريقك ومكافات الشركة ورحلات وجوائز خاصة.</p></div>
+      <div class="ben-card"><div class="ben-icon"><i class="fas fa-clock"></i></div><h4>مرونة كاملة في العمل</h4><p>اعمل من اي مكان وفي اي وقت، من بيتك او اثناء سفرك، بهاتفك فقط.</p></div>
+      <div class="ben-card"><div class="ben-icon"><i class="fas fa-shield-alt"></i></div><h4>منتج حقيقي يبيع نفسه</h4><p>منتجات ارفيا تباع بسهولة لان نتائجها تتكلم عن نفسها، مما يجعل مهمتك اسهل بكثير.</p></div>
+      <div class="ben-card"><div class="ben-icon"><i class="fas fa-globe"></i></div><h4>عمل بلا حدود جغرافية</h4><p>سوق لمصر، السعودية، الامارات، ليبيا، الجزائر، العراق وكل دول ارفيا من مكانك.</p></div>
+      <div class="ben-card"><div class="ben-icon"><i class="fas fa-users-cog"></i></div><h4>فريق داعم متكامل</h4><p>لست وحدك، فريق الابطال يدعمك ويحفزك ويجيب على كل اسئلتك على مدار الساعة.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- ═══════════════════════════ TEAM ═══════════════════════════ -->
+<section id="team">
+  <div class="container">
+    <div class="sec-title reveal">
+      <div class="sec-label"><i class="fas fa-users"></i> انضم الينا</div>
+      <h2>فريق <span class="neon">الابطال</span></h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="team-hero reveal">
+      <h3>🏆 كن بطلا في <span>فريق الابطال</span></h3>
+      <p>
+        فريق الابطال ليس مجرد فريق عمل، هو عائلة تجمعها الطموح، يقودها رؤية، وتحميها ثقافة النجاح. نحن نؤمن ان كل شخص يستحق فرصة حقيقية لتحقيق الحرية المالية. بقيادة الكوتش محمد يحيى ابو شلش نسير معا نحو العالمية خطوة بخطوة.
+      </p>
+
+      <!-- URGENCY INSIDE TEAM -->
+      <div style="background:rgba(255,45,120,.07);border:1px solid rgba(255,45,120,.3);border-radius:14px;padding:20px 24px;margin-bottom:28px;position:relative;z-index:1">
+        <div style="font-size:.85rem;font-weight:800;color:#ff6688;margin-bottom:8px">
+          <i class="fas fa-fire" style="color:#ff5500"></i> فرصة محدودة — لا تفوّتها!
+        </div>
+        <div style="font-size:.82rem;color:#ccc;line-height:1.8">
+          نقدر ندرب عدد محدود من الاشخاص في الوقت الحالي لضمان جودة التدريب والدعم الكامل لكل عضو. حاليا المقاعد المتبقية <strong style="color:#ff6688" id="seats2">7</strong> مقاعد فقط من اصل 20. بعد امتلاء الاماكن سيتوقف التسجيل في الدفعة الحالية.
+        </div>
+      </div>
+
+      <div class="team-feats">
+        <div class="team-feat"><i class="fas fa-check-circle"></i> تدريب حصري</div>
+        <div class="team-feat"><i class="fas fa-check-circle"></i> دعم يومي</div>
+        <div class="team-feat"><i class="fas fa-check-circle"></i> بيئة محفزة</div>
+        <div class="team-feat"><i class="fas fa-check-circle"></i> نمو مستمر</div>
+        <div class="team-feat"><i class="fas fa-check-circle"></i> اهداف واضحة</div>
+      </div>
+
+      <div class="team-btns">
+        <a href="https://arvea-nature.net/signup?code=c1c015ec1a9af10a7a5abbf5e8f3e3f0" target="_blank" class="btn btn-neon btn-lg">
+          <i class="fas fa-rocket"></i> انضم لفريق الابطال الان
+        </a>
+        <a href="https://wa.me/201097379366" target="_blank" class="btn btn-wa btn-lg">
+          <i class="fab fa-whatsapp"></i> تواصل مع القائد
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- ═══════════════════════════ FINAL CTA ═══════════════════════════ -->
+<section id="cta-final">
+  <div class="container">
+    <div class="cta-inner reveal">
+      <h2>قرارك اليوم يصنع <span>مستقبلك</span></h2>
+      <p>
+        لا تنتظر اللحظة المثالية، اللحظة المثالية هي الان. انضم لفريق الابطال اليوم وابدا رحلتك نحو الحرية المالية. المقاعد محدودة والوقت ينفد.
+      </p>
+      <div class="btns">
+        <a href="https://arvea-nature.net/signup?code=c1c015ec1a9af10a7a5abbf5e8f3e3f0" target="_blank" class="btn btn-neon btn-lg">
+          <i class="fas fa-user-plus"></i> سجل وانضم الان
+        </a>
+        <a href="https://wa.me/201097379366" target="_blank" class="btn btn-wa btn-lg">
+          <i class="fab fa-whatsapp"></i> واتساب: 00201097379366
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ SOCIAL ═══════════════════════════ -->
+<section id="social">
+  <div class="container">
+    <div class="sec-title" style="margin-bottom:28px">
+      <div class="sec-label"><i class="fas fa-share-alt"></i> تابعنا</div>
+      <h2>تواصل مع <span class="neon">القائد</span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="social-row">
+      <a href="https://facebook.com/Mohameed.Yahia2030" target="_blank" class="soc-btn fb"><i class="fab fa-facebook-f"></i> فيسبوك</a>
+      <a href="https://instagram.com/Mohameed.Yahia2030" target="_blank" class="soc-btn ig"><i class="fab fa-instagram"></i> انستجرام</a>
+      <a href="https://tiktok.com/@Mohameed.Yahia2030" target="_blank" class="soc-btn tt"><i class="fab fa-tiktok"></i> تيك توك</a>
+      <a href="https://youtube.com/@Mohameed.Yahia2030" target="_blank" class="soc-btn yt"><i class="fab fa-youtube"></i> يوتيوب</a>
+      <a href="https://wa.me/201097379366" target="_blank" class="soc-btn wa"><i class="fab fa-whatsapp"></i> واتساب</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">محمد يحيى ابو شلش</div>
+  <p style="color:var(--neon);font-size:.82rem;margin-top:4px">قائد فريق الابطال | خبير التسويق الالكتروني</p>
+  <p>جميع الحقوق محفوظة 2025 — هذا العرض من تصميم واعداد القائد محمد يحيى ابو شلش</p>
+  <p style="margin-top:8px">
+    <a href="https://arvea-nature.net/signup?code=c1c015ec1a9af10a7a5abbf5e8f3e3f0" target="_blank">انضم لارفيا</a> ·
+    <a href="https://wa.me/201097379366" target="_blank">واتساب</a> ·
+    <a href="https://facebook.com/Mohameed.Yahia2030" target="_blank">فيسبوك</a>
+  </p>
+</footer>
+
+<!-- ═══════════════════════════ SCRIPTS ═══════════════════════════ -->
+<script>
+// ─── CANVAS PARTICLES ───
+(function(){
+  const c=document.getElementById('bg-canvas');
+  const ctx=c.getContext('2d');
+  let W,H,pts=[];
+  function resize(){W=c.width=innerWidth;H=c.height=innerHeight}
+  resize();
+  window.addEventListener('resize',resize);
+  const colors=['rgba(0,245,255,','rgba(123,47,247,','rgba(255,45,120,'];
+  for(let i=0;i<60;i++){
+    pts.push({
+      x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+      vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,
+      r:Math.random()*2+.5,
+      c:colors[Math.floor(Math.random()*colors.length)],
+      a:Math.random()*.6+.1
+    });
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>W)p.vx*=-1;
+      if(p.y<0||p.y>H)p.vy*=-1;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=p.c+p.a+')';
+      ctx.fill();
+    });
+    // connections
+    for(let i=0;i<pts.length;i++){
+      for(let j=i+1;j<pts.length;j++){
+        const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y;
+        const d=Math.sqrt(dx*dx+dy*dy);
+        if(d<120){
+          ctx.beginPath();
+          ctx.moveTo(pts[i].x,pts[i].y);
+          ctx.lineTo(pts[j].x,pts[j].y);
+          ctx.strokeStyle='rgba(0,245,255,'+(0.08*(1-d/120))+')';
+          ctx.lineWidth=.5;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ─── NAV SCROLL ───
+window.addEventListener('scroll',()=>{
+  const nav=document.getElementById('mainNav');
+  nav.style.background=scrollY>50?'rgba(5,5,16,.97)':'rgba(5,5,16,.9)';
+});
+
+// ─── MOBILE NAV ───
+function openNav(){
+  document.getElementById('mobileNav').classList.add('open');
+  document.getElementById('overlay').classList.add('show');
+}
+function closeNav(){
+  document.getElementById('mobileNav').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+// ─── TABS ───
+function showTab(id,btn){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('tab-'+id).classList.add('on');
+  btn.classList.add('on');
+}
+
+// ─── SCROLL REVEAL ───
+const ro=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('vis');ro.unobserve(e.target)}
+  });
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+// ─── PHOTO UPLOAD ───
+function uploadPhoto(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    const img=document.getElementById('avatarImg');
+    const svg=document.getElementById('avatarSvg');
+    img.src=ev.target.result;
+    img.style.display='block';
+    svg.style.display='none';
+  };
+  r.readAsDataURL(f);
+}
+
+// ─── COUNTDOWN ───
+(function(){
+  const end=new Date().getTime()+23*3600*1000+59*60*1000+59*1000;
+  function tick(){
+    const now=new Date().getTime();
+    let diff=Math.max(0,end-now);
+    const h=Math.floor(diff/3600000);diff-=h*3600000;
+    const m=Math.floor(diff/60000);diff-=m*60000;
+    const s=Math.floor(diff/1000);
+    document.getElementById('cd-h').textContent=String(h).padStart(2,'0');
+    document.getElementById('cd-m').textContent=String(m).padStart(2,'0');
+    document.getElementById('cd-s').textContent=String(s).padStart(2,'0');
+  }
+  tick();
+  setInterval(tick,1000);
+})();
+
+// ─── SEATS RANDOM REDUCTION ───
+(function(){
+  let seats=7;
+  function reduce(){
+    if(seats>2){
+      const mins=Math.floor(Math.random()*12+5)*60*1000;
+      setTimeout(()=>{
+        seats--;
+        const els=document.querySelectorAll('#seats-count,#seats-remaining,#seats2');
+        els.forEach(e=>{if(e)e.textContent=seats+' مقاعد فقط'});
+        document.getElementById('seats-count').textContent=seats+' مقاعد فقط';
+        if(document.getElementById('seats-remaining'))document.getElementById('seats-remaining').textContent=seats;
+        if(document.getElementById('seats2'))document.getElementById('seats2').textContent=seats;
+        reduce();
+      },mins);
+    }
+  }
+  reduce();
+})();
+</script>
+</body>
+</html>
